@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/LDeakin/microfloat/compare/v0.1.3...HEAD)
 
+### Fixed
+
+- Keep `StandardUniform`, `Open01`, `OpenClosed01` and half-open `Uniform` samples in range after conversion. Seeded sequences for these distributions may change.
+
 ## [0.1.3](https://github.com/LDeakin/microfloat/releases/tag/v0.1.3) - 2026-05-03
 
 ### Added
