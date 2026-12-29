@@ -371,6 +371,28 @@ fn assert_conversions<T: CaseFloat>(fixture: &fixtures::FormatFixture) {
     }
 }
 
+// The sign of a NaN produced by f32 arithmetic can differ across targets.
+// Keep checking the payload, and compare every bit when propagating an input NaN.
+fn result_matches<T: CaseFloat>(got: u8, expected: u8, inputs: &[T]) -> bool {
+    if got == expected {
+        return true;
+    }
+    let expected = T::from_bits(expected);
+    expected.is_nan() && inputs.iter().all(|x| !x.is_nan()) && got == (-expected).to_bits()
+}
+
+#[test]
+fn only_generated_nan_signs_may_differ() {
+    let nan = f8e4m3::NAN;
+    let bits = nan.to_bits();
+    let neg_bits = (-nan).to_bits();
+    let inputs = [f8e4m3::NEG_ONE];
+    assert!(result_matches(neg_bits, bits, &inputs));
+    assert!(!result_matches(neg_bits, bits, &[nan]));
+    assert!(!result_matches(bits ^ 1, bits, &inputs));
+    assert!(!result_matches(0x80, 0x00, &inputs));
+}
+
 fn assert_arithmetic_method<T, Apply, Expected>(
     fixture: &fixtures::FormatFixture,
     name: &str,
@@ -386,8 +408,8 @@ fn assert_arithmetic_method<T, Apply, Expected>(
         let r = T::from_f32(rhs);
         let got = apply(l, r).to_bits();
         let expected = expected((lhs, rhs, add, sub, mul, div, rem));
-        assert_eq!(
-            got, expected,
+        assert!(
+            result_matches(got, expected, &[l, r]),
             "{} {name} {lhs:?} {rhs:?}: got {got:#04x}, expected {expected:#04x}",
             fixture.rust_type
         );
@@ -408,10 +430,11 @@ fn assert_unary_method<T, Apply, Expected>(
         let value = T::from_f32(row.input);
         let got = apply(value).to_bits();
         let expected = expected(*row);
-        assert_eq!(
-            got, expected,
+        assert!(
+            result_matches(got, expected, &[value]),
             "{} {name} {:?}: got {got:#04x}, expected {expected:#04x}",
-            fixture.rust_type, row.input
+            fixture.rust_type,
+            row.input
         );
     }
 }
@@ -431,10 +454,12 @@ fn assert_binary_method<T, Apply, Expected>(
         let rhs = T::from_f32(row.rhs);
         let got = apply(lhs, rhs).to_bits();
         let expected = expected(*row);
-        assert_eq!(
-            got, expected,
+        assert!(
+            result_matches(got, expected, &[lhs, rhs]),
             "{} {name} {:?} {:?}: got {got:#04x}, expected {expected:#04x}",
-            fixture.rust_type, row.lhs, row.rhs
+            fixture.rust_type,
+            row.lhs,
+            row.rhs
         );
     }
 }
