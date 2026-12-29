@@ -127,7 +127,7 @@ define_format!(
             min_positive: 0x10,
             min: 0xef,
             max: 0x6f,
-            epsilon: 0x31,
+            epsilon: 0x04,
             infinity: 0x70,
             neg_infinity: 0xf0,
             nan: 0x78
@@ -156,7 +156,7 @@ define_format!(
             min_positive: 0x08,
             min: 0xf7,
             max: 0x77,
-            epsilon: 0x39,
+            epsilon: 0x20,
             infinity: 0x78,
             neg_infinity: 0xf8,
             nan: 0x7c
@@ -185,7 +185,7 @@ define_format!(
             min_positive: 0x08,
             min: 0xff,
             max: 0x7f,
-            epsilon: 0x59,
+            epsilon: 0x40,
             infinity: 0x80,
             neg_infinity: 0x80,
             nan: 0x80
@@ -214,7 +214,7 @@ define_format!(
             min_positive: 0x08,
             min: 0xfe,
             max: 0x7e,
-            epsilon: 0x39,
+            epsilon: 0x20,
             infinity: 0x7f,
             neg_infinity: 0xff,
             nan: 0x7f
@@ -243,7 +243,7 @@ define_format!(
             min_positive: 0x08,
             min: 0xff,
             max: 0x7f,
-            epsilon: 0x41,
+            epsilon: 0x28,
             infinity: 0x80,
             neg_infinity: 0x80,
             nan: 0x80
@@ -272,7 +272,7 @@ define_format!(
             min_positive: 0x04,
             min: 0xfb,
             max: 0x7b,
-            epsilon: 0x3d,
+            epsilon: 0x34,
             infinity: 0x7c,
             neg_infinity: 0xfc,
             nan: 0x7e
@@ -301,7 +301,7 @@ define_format!(
             min_positive: 0x04,
             min: 0xff,
             max: 0x7f,
-            epsilon: 0x41,
+            epsilon: 0x38,
             infinity: 0x80,
             neg_infinity: 0x80,
             nan: 0x80
@@ -359,7 +359,7 @@ define_format!(
             min_positive: 0x02,
             min: 0x0f,
             max: 0x07,
-            epsilon: 0x03,
+            epsilon: 0x01,
             infinity: 0x07,
             neg_infinity: 0x0f,
             nan: 0x08
@@ -388,7 +388,7 @@ define_format!(
             min_positive: 0x08,
             min: 0x3f,
             max: 0x1f,
-            epsilon: 0x09,
+            epsilon: 0x01,
             infinity: 0x1f,
             neg_infinity: 0x3f,
             nan: 0x20
@@ -417,7 +417,7 @@ define_format!(
             min_positive: 0x04,
             min: 0x3f,
             max: 0x1f,
-            epsilon: 0x0d,
+            epsilon: 0x04,
             infinity: 0x1f,
             neg_infinity: 0x3f,
             nan: 0x20

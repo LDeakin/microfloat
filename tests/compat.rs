@@ -478,6 +478,12 @@ macro_rules! compatibility_tests {
                 }
 
                 #[test]
+                fn epsilon_is_spacing_at_one() {
+                    let one = <$type>::ONE;
+                    assert_eq!(<$type>::EPSILON, one.next_up() - one);
+                }
+
+                #[test]
                 fn raw_roundtrip() {
                     assert_raw_roundtrip::<$type>(fixture());
                 }
